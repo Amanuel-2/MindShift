@@ -3,7 +3,7 @@ import mongoose, { Schema, type Document, type Model } from "mongoose";
 export interface IProfile extends Document {
   _id: mongoose.Types.ObjectId;
   userId: mongoose.Types.ObjectId;
-  habit: string;
+  habit?: string;
   customHabitLabel?: string;
   triggers: {
     times: string[];
@@ -19,7 +19,7 @@ export interface IProfile extends Document {
 const ProfileSchema = new Schema<IProfile>(
   {
     userId: { type: Schema.Types.ObjectId, ref: "User", required: true, unique: true },
-    habit: { type: String, required: true },
+    habit: { type: String },
     customHabitLabel: { type: String },
     triggers: {
       times: { type: [String], default: [] },

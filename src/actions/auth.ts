@@ -45,7 +45,6 @@ export async function registerAction(
 
   await Profile.create({
     userId: user._id,
-    habit: "",
     triggers: { times: [], contexts: [] },
     alternatives: [],
     onboardingComplete: false,
