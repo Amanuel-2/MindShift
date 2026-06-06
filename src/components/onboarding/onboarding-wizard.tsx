@@ -8,17 +8,17 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import { SelectionChip } from "@/components/onboarding/selection-chip";
+import { TriggerHoursInput } from "@/components/onboarding/trigger-hours-input";
 import { completeOnboardingAction } from "@/actions/profile";
 import {
   HABITS,
-  TRIGGER_TIMES,
   TRIGGER_CONTEXTS,
   ALTERNATIVES,
 } from "@/lib/constants";
 
 const STEPS = [
   { title: "Choose your habit", subtitle: "What would you like to improve?" },
-  { title: "When do urges happen?", subtitle: "Select the times you're most vulnerable" },
+  { title: "When do urges happen?", subtitle: "Enter the specific hours when urges usually occur" },
   { title: "What triggers urges?", subtitle: "Understanding context helps you prepare" },
   { title: "Pick alternatives", subtitle: "Activities you'd enjoy instead" },
 ];
@@ -112,16 +112,7 @@ export function OnboardingWizard() {
       )}
 
       {step === 1 && (
-        <div className="grid gap-3 sm:grid-cols-2">
-          {TRIGGER_TIMES.map((t) => (
-            <SelectionChip
-              key={t.id}
-              label={t.label}
-              selected={triggerTimes.includes(t.id)}
-              onClick={() => toggleItem(triggerTimes, t.id, setTriggerTimes)}
-            />
-          ))}
-        </div>
+        <TriggerHoursInput times={triggerTimes} onChange={setTriggerTimes} />
       )}
 
       {step === 2 && (

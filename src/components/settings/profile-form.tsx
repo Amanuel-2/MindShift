@@ -6,10 +6,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { SelectionChip } from "@/components/onboarding/selection-chip";
+import { TriggerHoursInput } from "@/components/onboarding/trigger-hours-input";
 import { updateProfileAction } from "@/actions/profile";
 import {
   HABITS,
-  TRIGGER_TIMES,
   TRIGGER_CONTEXTS,
   ALTERNATIVES,
 } from "@/lib/constants";
@@ -75,17 +75,11 @@ export function ProfileForm({ initial }: ProfileFormProps) {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-medium">Trigger times</h2>
-        <div className="grid gap-3 sm:grid-cols-2">
-          {TRIGGER_TIMES.map((t) => (
-            <SelectionChip
-              key={t.id}
-              label={t.label}
-              selected={triggerTimes.includes(t.id)}
-              onClick={() => toggleItem(triggerTimes, t.id, setTriggerTimes)}
-            />
-          ))}
-        </div>
+        <h2 className="text-lg font-medium">Trigger hours</h2>
+        <p className="text-sm text-muted-foreground">
+          Enter the specific hours when you&apos;re most vulnerable
+        </p>
+        <TriggerHoursInput times={triggerTimes} onChange={setTriggerTimes} />
       </section>
 
       <section className="space-y-4">

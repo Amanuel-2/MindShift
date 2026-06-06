@@ -22,7 +22,7 @@ export function RiskWindowsCard({ triggerTimes, triggerContexts }: RiskWindowsCa
       </CardHeader>
       <CardContent className="space-y-4">
         <div>
-          <p className="mb-2 text-sm font-medium text-muted-foreground">Times</p>
+          <p className="mb-2 text-sm font-medium text-muted-foreground">Hours</p>
           <div className="flex flex-wrap gap-2">
             {triggerTimes.map((t) => (
               <Badge key={t} variant="outline">

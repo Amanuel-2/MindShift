@@ -120,7 +120,7 @@ export default async function AnalyticsPage() {
           </CardHeader>
           <CardContent className="space-y-4">
             <div>
-              <p className="mb-2 text-sm font-medium text-muted-foreground">High-risk times</p>
+              <p className="mb-2 text-sm font-medium text-muted-foreground">High-risk hours</p>
               <div className="flex flex-wrap gap-2">
                 {profile.triggers.times.map((t) => (
                   <Badge key={t} variant="secondary">

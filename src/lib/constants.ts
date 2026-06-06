@@ -1,3 +1,5 @@
+import { formatTriggerHour } from "@/lib/trigger-times";
+
 export const HABITS = [
   { id: "social_media", label: "Social Media", description: "Excessive scrolling and usage" },
   { id: "gaming", label: "Gaming", description: "Too much time gaming" },
@@ -55,6 +57,9 @@ export function getHabitLabel(habitId: string, customLabel?: string): string {
 }
 
 export function getTriggerTimeLabel(id: string): string {
+  if (/^([01]\d|2[0-3]):[0-5]\d$/.test(id)) {
+    return formatTriggerHour(id);
+  }
   return TRIGGER_TIMES.find((t) => t.id === id)?.label ?? id;
 }
 
