@@ -10,6 +10,7 @@ import { StreakCard } from "@/components/dashboard/streak-card";
 import { CheckInForm } from "@/components/dashboard/check-in-form";
 import { AlternativesCard } from "@/components/dashboard/alternatives-card";
 import { RiskWindowsCard } from "@/components/dashboard/risk-windows-card";
+import { TelegramConnectCard } from "@/components/dashboard/telegram-connect-card";
 
 export default async function DashboardPage() {
   const session = await auth();
@@ -49,6 +50,10 @@ export default async function DashboardPage() {
           />
         </div>
       )}
+
+      <div className="grid gap-6 lg:grid-cols-2">
+        <TelegramConnectCard />
+      </div>
     </div>
   );
 }
